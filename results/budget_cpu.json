@@ -1,0 +1,105 @@
+{
+  "scope": "random-weight CPU model; logical arrivals; wall time of whole scheduler, not per-request physical latency",
+  "torch": "2.10.0+cpu",
+  "seed": 42,
+  "slots": 4,
+  "token_budget": 64,
+  "correctness": "all outputs match independent greedy decode",
+  "rows": [
+    {
+      "repeat": 0,
+      "kv_budget": 64,
+      "seconds": 0.03018980599972565,
+      "rounds": 35,
+      "forwards": 48,
+      "peak_reserved": 62
+    },
+    {
+      "repeat": 0,
+      "kv_budget": 256,
+      "seconds": 0.03016579300037847,
+      "rounds": 14,
+      "forwards": 48,
+      "peak_reserved": 133
+    },
+    {
+      "repeat": 1,
+      "kv_budget": 256,
+      "seconds": 0.027956240000094112,
+      "rounds": 14,
+      "forwards": 48,
+      "peak_reserved": 133
+    },
+    {
+      "repeat": 1,
+      "kv_budget": 64,
+      "seconds": 0.028810308999709378,
+      "rounds": 35,
+      "forwards": 48,
+      "peak_reserved": 62
+    },
+    {
+      "repeat": 2,
+      "kv_budget": 64,
+      "seconds": 0.027814549999675364,
+      "rounds": 35,
+      "forwards": 48,
+      "peak_reserved": 62
+    },
+    {
+      "repeat": 2,
+      "kv_budget": 256,
+      "seconds": 0.029230653000013262,
+      "rounds": 14,
+      "forwards": 48,
+      "peak_reserved": 133
+    },
+    {
+      "repeat": 3,
+      "kv_budget": 256,
+      "seconds": 0.02709473400045681,
+      "rounds": 14,
+      "forwards": 48,
+      "peak_reserved": 133
+    },
+    {
+      "repeat": 3,
+      "kv_budget": 64,
+      "seconds": 0.02756684700034384,
+      "rounds": 35,
+      "forwards": 48,
+      "peak_reserved": 62
+    },
+    {
+      "repeat": 4,
+      "kv_budget": 64,
+      "seconds": 0.02644609999970271,
+      "rounds": 35,
+      "forwards": 48,
+      "peak_reserved": 62
+    },
+    {
+      "repeat": 4,
+      "kv_budget": 256,
+      "seconds": 0.029238918999908492,
+      "rounds": 14,
+      "forwards": 48,
+      "peak_reserved": 133
+    }
+  ],
+  "summary": [
+    {
+      "kv_budget": 64,
+      "median_seconds": 0.027814549999675364,
+      "rounds": 35,
+      "forwards": 48
+    },
+    {
+      "kv_budget": 256,
+      "median_seconds": 0.029230653000013262,
+      "rounds": 14,
+      "forwards": 48
+    }
+  ],
+  "raw_archive": "budget_cpu.json.gz"
+}

@@ -1,6 +1,6 @@
 # LLM Inference Lab
 
-Controlled experiments in autoregressive decoding and inference performance. Independent from any serving gateway repository. Status: v0.4.0, experimental CPU baseline, not a production inference engine.
+Controlled experiments in autoregressive decoding and inference performance. Independent from any serving gateway repository. Status: v0.5.0, experimental CPU baseline, not a production inference engine.
 
 ## Research question
 
@@ -67,3 +67,7 @@ The committed `results/schedule_cpu.json` is a readable summary; `results/schedu
 ## v0.4.0: instrumented real-model benchmark path
 
 The optional `inference.hf_benchmark` now records batch-one generated-token callback timestamps, checks callback IDs against returned IDs, supports a pinned `--revision`, requires safetensors, and defaults to local-only model loading. Tests exercise actual toy-decoder forwards through a compatible streamer contract. Transformers and pretrained weights are absent in the current Linux environment: actual Hugging Face integration, XPU and CUDA remain unverified. Timing includes callback transfers and synchronization; it is not uninstrumented engine throughput. See [handoff](HANDOFF.md).
+
+## v0.5.0: budget-aware scheduling
+
+`python -m inference.budget_benchmark` runs a strict FCFS reservation baseline with caps on active slots, worst-case consumed KV tokens and input tokens per logical iteration. Real toy-decoder forwards; every generated ID agrees with independent decoding. Five paired repeats at 64/256 KV-token budgets (same 64 input-token budget, 4 slots): 35/14 logical rounds, 48/48 forwards, median wall time 27.81/29.23 ms. No speedup claim. `results/budget_cpu.json` summary and `results/budget_cpu.json.gz` full traces. 24 CPU tests passed. See `docs/learning/token_budget.md` and `HANDOFF.md`.

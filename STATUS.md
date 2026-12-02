@@ -22,3 +22,8 @@
 
 - 20/20 pytest tests passed; new token-timing tests use actual toy-decoder forwards, validate prompt exclusion and callback/returned ID matching. Optional HF script syntax checked.
 - Transformers and pretrained weights absent; actual pretrained benchmark and accelerator results pending. No new speedup claim.
+
+## v0.5.0 — Linux CPU
+
+- 24/24 pytest tests passed; budget bounds, no FCFS bypass, release and impossible request rejection tested. Actual paired toy-model computation: KV budget 64/256, 35/14 rounds, 48/48 forwards, peak reserved 62/133 tokens, median 27.81/29.23 ms. All output IDs match independent decoding. Logical arrivals, not physical per-request latency or allocated GPU memory.
+- Real pretrained models, XPU/CUDA, chunked prefill, paged cache, production scheduler and GPU profiling still pending.

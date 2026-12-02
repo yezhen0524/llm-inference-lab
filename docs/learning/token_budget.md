@@ -1,0 +1,7 @@
+# Token and KV reservation budgets
+
+For standard MHA the logical KV bytes/token = 2 * layers * width * bytes/element (batch accounted for in token sum). A request with 16 prompt tokens and 4 generated tokens reserves 19 consumed-token slots, not 20. Under 64 total slots, 19 + 43 = 62 fits; another request requiring 10 waits. This reservation is conservative, not actual allocated memory or peak allocator usage.
+
+`inference.budget.schedule_budget` reserves worst-case consumed tokens until completion, uses FCFS without bypass, charges one input token for each continuing decode and the full prompt for each new request; impossible requests fail early. Different shapes still split into microbatches. No chunked prefill, preemption, paged KV or token-aware kernel. Blocking at the head of the queue may reduce utilization.
+
+Run `python -m inference.budget_benchmark`. Eight requests, 4 slots, input budget 64, KV reservation budget 64 vs 256. Five paired timed repeats, alternating order, two warmups. Logical rounds 35 vs 14 but 48 actual forwards each; medians 27.81 vs 29.23 ms. Larger budget did not improve measured CPU elapsed time here. Compare peak reserved tokens 62 vs 133, not peak memory. Logical arrivals are simulated; wall time is entire actual scheduler computation, not physical per-request latency. Next: multiple workloads and repeated trials, profile copies, implement chunked prefill only with correctness checks. No GPU or novelty claim.
