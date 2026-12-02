@@ -72,9 +72,10 @@ class Decoder(nn.Module):
         self.norm = nn.LayerNorm(config.width)
         self.lm_head = nn.Linear(config.width, config.vocab, bias=False)
 
-    def forward(self, ids, past=None, use_cache=False, last_only=False):
+    def forward(self, ids, past=None, use_cache=False, last_only=False, cache_only=False):
         if ids.ndim != 2 or ids.shape[1] < 1: raise ValueError('ids must be nonempty [batch, seq]')
         if past is not None and not use_cache: raise ValueError('past requires use_cache=True')
+        if cache_only and not use_cache: raise ValueError('cache_only requires use_cache=True')
         offset = 0 if past is None else past[0][0].shape[-2]
         if offset + ids.shape[1] > self.config.max_seq: raise ValueError('context exceeds max_seq')
         positions = torch.arange(offset, offset+ids.shape[1], device=ids.device)
@@ -83,6 +84,9 @@ class Decoder(nn.Module):
         for i, block in enumerate(self.blocks):
             x, cache = block(x, None if past is None else past[i])
             if use_cache: caches.append(cache)
+        # Intermediate prefill needs the layer KV tensors, not final vocabulary logits.
+        if cache_only:
+            return None, tuple(caches)
         # Only the last logits are needed for next-token decoding.
         return self.lm_head(self.norm(x[:, -1:] if last_only else x)), tuple(caches) if use_cache else None
 

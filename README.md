@@ -1,6 +1,6 @@
 # LLM Inference Lab
 
-Controlled experiments in autoregressive decoding and inference performance. Independent from any serving gateway repository. Status: v0.8.0, experimental CPU baseline, not a production inference engine.
+Controlled experiments in autoregressive decoding and inference performance. Independent from any serving gateway repository. Status: v0.9.0, experimental CPU baseline, not a production inference engine.
 
 ## Research question
 
@@ -85,3 +85,7 @@ Study [Learning roadmap](docs/learning/README.md) and [seven-lesson workbook](do
 ## v0.8.0: chunked prefill
 
 `python -m inference.chunked_benchmark --repeats 5` evaluates decode-first budget allocation and prefill chunks with actual grouped forwards. Prompts can exceed the per-iteration token budget; full worst-case KV is reserved, intermediate prompt chunks emit nothing, and all greedy IDs match independent cached decoding. Two workloads, caps 4/16/32, 5 repetitions per cell. Long-workload median CPU wall time 125.98/61.27/54.60 ms; logical rounds 78/37/30, forward calls 196/99/84. Smaller chunks did not improve this workload. See `results/chunked_cpu.json` and lossless `.gz`, [independent lab](docs/learning/practice_v080.md). Budget priority is not measured physical per-request latency; no ragged/paged kernel, preemption, GPU or real-model claim. Transformers absent; Hugging Face DNS failed.
+
+## v0.9.0: skip unused intermediate-prefill logits
+
+`python -m inference.logits_benchmark` compares identical scheduling and greedy outputs with opt-in cache-only forwards for all-intermediate groups. 39 CPU tests passed. Head calls 126→64, projected rows 140→66, median paired speedups 1.023x/1.059x/1.190x at vocab 64/4096/16384. Separate counting runs; actual CPU toy model, no GPU/pretrained claim. See [Lab 9](docs/learning/practice_v090.md) and `results/logits_cpu.json`.

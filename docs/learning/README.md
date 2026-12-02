@@ -17,3 +17,7 @@ Read [the workbook](workbook.md) for worked problems, solutions, source tours an
 ## V0.8 independent coding lab
 
 Read [the new practice lab](practice_v080.md) after the core workbook. It includes a worked hand calculation, two independent coding tasks, runnable reference solutions and an open challenge.
+
+## V0.9 capstone and interview lab
+
+Read [the new capstone](practice_v090.md) after the previous practical lab. It includes a worked calculation, independent coding task, verified reference snippet, controlled research/design exercise and interview questions with answers.
