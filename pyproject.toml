@@ -1,0 +1,15 @@
+[project]
+name = "llm-inference-lab"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = ["torch>=2.7"]
+[project.optional-dependencies]
+test = ["pytest>=8,<10"]
+hf = ["transformers>=4.51,<6"]
+[tool.pytest.ini_options]
+pythonpath = ["."]
+[tool.setuptools.packages.find]
+include = ["inference*"]
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
