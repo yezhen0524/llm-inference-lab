@@ -32,3 +32,8 @@
 
 - 27/27 tests; singleton fast path preserves outputs and scheduling traces. 30 paired instrumented runs across three workloads: uniform 21.64/21.93 ms, mixed 29.56/26.69 ms, long 44.91/40.89 ms (baseline/fast path medians). Logical scheduler KV copy volume mixed 2553856 -> 0 bytes; long 11575296 -> 0. No claim of eliminating internal model cache copies, GPU speedup or statistical significance.
 - Manual CPU phase timers measure packing, forward, unpacking and residual time; byte counting overhead included. Fast path is opt-in. Actual pretrained models, hardware profiling, GPU memory peaks and paged KV remain pending.
+
+## v0.7.0 — Linux CPU
+
+- 28/28 local pytest tests passed. Seven paired profiler-free long-workload trials (copy accounting retained), 46.25/40.23 ms median baseline/fast path, 1.150x. Separate actual torch.profiler CPU traces summarized by operator: aten::cat 512/224, clone 400/144, copy_ 1040/784. All outputs and traces matched. One profile per mode, no GPU or statistical significance claim. Full raw results in gzip.
+- Seven-lesson learning workbook and roadmap added. Transformers/weights unavailable locally, real pretrained and accelerator validation pending; no paid compute or laptop changes.

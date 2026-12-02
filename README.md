@@ -1,6 +1,6 @@
 # LLM Inference Lab
 
-Controlled experiments in autoregressive decoding and inference performance. Independent from any serving gateway repository. Status: v0.6.0, experimental CPU baseline, not a production inference engine.
+Controlled experiments in autoregressive decoding and inference performance. Independent from any serving gateway repository. Status: v0.7.0, experimental CPU baseline, not a production inference engine.
 
 ## Research question
 
@@ -75,3 +75,9 @@ The optional `inference.hf_benchmark` now records batch-one generated-token call
 ## v0.6.0: CPU phase profiling and singleton fast path
 
 Run `python -m inference.profile_benchmark`. The opt-in fast path skips scheduler-side KV pack/split copies for singleton microbatches without changing admission, trace or output IDs. Five paired repeats across uniform, mixed and long workloads: 0.987x, 1.107x and 1.098x median instrumented speedups. Uniform has zero singleton groups; mixed/long have all singleton groups. See `results/profile_cpu.json` and lossless raw archive, `docs/learning/profiling.md`. 27 CPU tests passed. Manual phase timers, not torch.profiler or GPU profiling; copy bytes are logical scheduler tensor-copy output volume, not hardware traffic. Internal attention concatenation and GPU/real-model validation remain pending.
+
+## v0.7.0: operator profiling and independent timing
+
+`python -m inference.operator_benchmark --repeats 7` runs seven paired profiler-free trials (no phase timers; copy accounting retained), then separate PyTorch CPU operator profiles for the long workload. Actual median 46.25/40.23 ms, speedup 1.150x. aten::cat calls 512/224, aten::clone 400/144, aten::copy_ 1040/784; remaining internal operations are not eliminated. Results in `results/operators_cpu.json` and full gzip archive. 28 local tests passed. One random-weight CPU workload, no statistical or GPU claim. No Transformers/weights in the local environment.
+
+Study [Learning roadmap](docs/learning/README.md) and [seven-lesson workbook](docs/learning/workbook.md): tensor shapes, KV memory, benchmarking, scheduling, profiling, research design and interview practice.

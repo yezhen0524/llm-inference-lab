@@ -1,0 +1,259 @@
+{
+  "scope": "random-weight CPU model; separate profiler-free timing; scheduler copy accounting retained",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "torch": "2.10.0+cpu",
+  "threads": 1,
+  "seed": 42,
+  "model": {
+    "vocab": 64,
+    "width": 64,
+    "heads": 4,
+    "layers": 2,
+    "max_seq": 256
+  },
+  "workload": [
+    [
+      64,
+      8
+    ],
+    [
+      96,
+      12
+    ],
+    [
+      48,
+      4
+    ],
+    [
+      128,
+      8
+    ],
+    [
+      64,
+      8
+    ],
+    [
+      96,
+      12
+    ],
+    [
+      48,
+      4
+    ],
+    [
+      128,
+      8
+    ]
+  ],
+  "repeats": 7,
+  "summary": {
+    "baseline_seconds": 0.046247754000432906,
+    "fastpath_seconds": 0.040230013999462244,
+    "speedup": 1.1495833434472855
+  },
+  "rows": [
+    {
+      "repeat": 0,
+      "fastpath": false,
+      "seconds": 0.04498877900005027,
+      "copy_bytes": 11575296
+    },
+    {
+      "repeat": 0,
+      "fastpath": true,
+      "seconds": 0.03940027799944801,
+      "copy_bytes": 0
+    },
+    {
+      "repeat": 1,
+      "fastpath": true,
+      "seconds": 0.03792455000075279,
+      "copy_bytes": 0
+    },
+    {
+      "repeat": 1,
+      "fastpath": false,
+      "seconds": 0.046379289000469726,
+      "copy_bytes": 11575296
+    },
+    {
+      "repeat": 2,
+      "fastpath": false,
+      "seconds": 0.046247754000432906,
+      "copy_bytes": 11575296
+    },
+    {
+      "repeat": 2,
+      "fastpath": true,
+      "seconds": 0.040230013999462244,
+      "copy_bytes": 0
+    },
+    {
+      "repeat": 3,
+      "fastpath": true,
+      "seconds": 0.04054608200021903,
+      "copy_bytes": 0
+    },
+    {
+      "repeat": 3,
+      "fastpath": false,
+      "seconds": 0.04296438400160696,
+      "copy_bytes": 11575296
+    },
+    {
+      "repeat": 4,
+      "fastpath": false,
+      "seconds": 0.046608234999439446,
+      "copy_bytes": 11575296
+    },
+    {
+      "repeat": 4,
+      "fastpath": true,
+      "seconds": 0.04235250400051882,
+      "copy_bytes": 0
+    },
+    {
+      "repeat": 5,
+      "fastpath": true,
+      "seconds": 0.039657187000557315,
+      "copy_bytes": 0
+    },
+    {
+      "repeat": 5,
+      "fastpath": false,
+      "seconds": 0.04527205399972445,
+      "copy_bytes": 11575296
+    },
+    {
+      "repeat": 6,
+      "fastpath": false,
+      "seconds": 0.048067114999867044,
+      "copy_bytes": 11575296
+    },
+    {
+      "repeat": 6,
+      "fastpath": true,
+      "seconds": 0.04142490199956228,
+      "copy_bytes": 0
+    }
+  ],
+  "operators": [
+    {
+      "fastpath": false,
+      "top_self_cpu_events": [
+        {
+          "name": "aten::copy_",
+          "calls": 1040,
+          "self_cpu_us": 7000.9740000000265,
+          "total_cpu_us": 7000.9740000000265
+        },
+        {
+          "name": "aten::addmm",
+          "calls": 512,
+          "self_cpu_us": 6258.154999999903,
+          "total_cpu_us": 9066.700999999972
+        },
+        {
+          "name": "aten::cat",
+          "calls": 512,
+          "self_cpu_us": 5063.4589999999525,
+          "total_cpu_us": 5131.791999999971
+        },
+        {
+          "name": "aten::bmm",
+          "calls": 256,
+          "self_cpu_us": 3738.041000000003,
+          "total_cpu_us": 3790.1930000000552
+        },
+        {
+          "name": "aten::gelu",
+          "calls": 128,
+          "self_cpu_us": 3507.649999999975,
+          "total_cpu_us": 3507.649999999975
+        },
+        {
+          "name": "aten::arange",
+          "calls": 640,
+          "self_cpu_us": 3033.451000000104,
+          "total_cpu_us": 6256.852000000023
+        },
+        {
+          "name": "aten::div",
+          "calls": 128,
+          "self_cpu_us": 2590.951000000025,
+          "total_cpu_us": 3632.8669999999925
+        },
+        {
+          "name": "aten::linear",
+          "calls": 576,
+          "self_cpu_us": 1954.112000000023,
+          "total_cpu_us": 13636.436999999973
+        }
+      ],
+      "copy_operator_counts": {
+        "aten::copy_": 1040,
+        "aten::cat": 512,
+        "aten::clone": 400
+      }
+    },
+    {
+      "fastpath": true,
+      "top_self_cpu_events": [
+        {
+          "name": "aten::addmm",
+          "calls": 512,
+          "self_cpu_us": 5037.084999999838,
+          "total_cpu_us": 6806.604999999976
+        },
+        {
+          "name": "aten::gelu",
+          "calls": 128,
+          "self_cpu_us": 3499.911000000012,
+          "total_cpu_us": 3499.911000000012
+        },
+        {
+          "name": "aten::bmm",
+          "calls": 256,
+          "self_cpu_us": 2016.8919999999762,
+          "total_cpu_us": 2066.382999999971
+        },
+        {
+          "name": "aten::copy_",
+          "calls": 784,
+          "self_cpu_us": 1733.080000000079,
+          "total_cpu_us": 1733.080000000079
+        },
+        {
+          "name": "aten::arange",
+          "calls": 640,
+          "self_cpu_us": 1349.347999999972,
+          "total_cpu_us": 2885.7450000000276
+        },
+        {
+          "name": "aten::native_layer_norm",
+          "calls": 320,
+          "self_cpu_us": 1345.241000000005,
+          "total_cpu_us": 2087.4759999999887
+        },
+        {
+          "name": "aten::div",
+          "calls": 128,
+          "self_cpu_us": 1323.456999999991,
+          "total_cpu_us": 2157.0779999999904
+        },
+        {
+          "name": "aten::linear",
+          "calls": 576,
+          "self_cpu_us": 1266.2120000000953,
+          "total_cpu_us": 10181.659000000005
+        }
+      ],
+      "copy_operator_counts": {
+        "aten::copy_": 784,
+        "aten::cat": 224,
+        "aten::clone": 144
+      }
+    }
+  ],
+  "raw_archive": "operators_cpu.json.gz"
+}

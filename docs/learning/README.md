@@ -1,0 +1,15 @@
+# Inference Lab — guided learning / 学习路线
+
+Goal: independently explain and reproduce the decoder, cache mechanisms and scheduling experiments, then design a fair optimization study. English terminology with Chinese explanations. Learn in sequence: concept → worked example → source → practice → answer → code verification. No manual setup before Dec 20.
+
+| Lesson | Topic | Companion material | Mastery target |
+|---|---|---|---|
+| 1 | Causal Transformer, prefill and decode | `inference/model.py` | tensor shapes and causal mask |
+| 2 | Dynamic/static KV Cache | [static cache](static_cache.md) | cache memory formula and equivalence |
+| 3 | Metrics and fair benchmarking | `inference/benchmark.py`, `inference/token_timing.py` | TTFT/TPOT and controls |
+| 4 | Static vs continuous admission | [scheduling](scheduling.md) | logical schedule by hand |
+| 5 | Token budgets and FCFS | [token budget](token_budget.md) | reservation and head-of-line blocking |
+| 6 | Profiling and optimization | [profiling](profiling.md), `inference/operator_benchmark.py` | interpret operator calls and paired times |
+| 7 | Research protocol and interview | `HANDOFF.md`, `docs/experiment_protocol.md` | defend evidence and limits |
+
+Read [the workbook](workbook.md) for worked problems, solutions, source tours and hands-on tasks. Allow roughly 14–18 focused hours, at your own pace. All required exercises use the random-weight CPU decoder, not a pretrained model. Use the existing XPU environment only after exams and verify device support before changing dependencies.
