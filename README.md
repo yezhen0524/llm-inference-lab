@@ -89,3 +89,7 @@ Study [Learning roadmap](docs/learning/README.md) and [seven-lesson workbook](do
 ## v0.9.0: skip unused intermediate-prefill logits
 
 `python -m inference.logits_benchmark` compares identical scheduling and greedy outputs with opt-in cache-only forwards for all-intermediate groups. 39 CPU tests passed. Head calls 126→64, projected rows 140→66, median paired speedups 1.023x/1.059x/1.190x at vocab 64/4096/16384. Separate counting runs; actual CPU toy model, no GPU/pretrained claim. See [Lab 9](docs/learning/practice_v090.md) and `results/logits_cpu.json`.
+
+## Evidence review (v0.9.0 code freeze)
+
+Read [the research report and independent Lab 10](docs/research_report.md): audited raw data, literature alignment, acceptance gates, and portfolio claims. No new runtime release or real-model claim.

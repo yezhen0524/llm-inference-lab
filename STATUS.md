@@ -51,3 +51,7 @@ Local full regression: 34/34 passed. Remote CI must be checked for the exact lat
 
 - 39/39 pytest (existing profiler informational warning). Cache-only opt-in for all-intermediate groups; cache/output/trace equivalence and mixed emitting group verified. 30 paired measured runs, 5 repeats per mode/vocab; head counts collected separately, 126→64 calls and 140→66 rows. Median baseline/skip ms 79.49/77.70, 89.54/84.53, 115.73/97.29 for vocab 64/4096/16384. No pretrained or GPU result.
 - Lab 9 includes source tour, tested reference and interview/research challenge. Real model, hardware and novelty verification pending.
+
+## Evidence review — 2026-12-02 (v0.9.0 code freeze)
+
+- Reran 39/39 local tests (existing profiler warning); independently reconciled 30 logits timing rows and 30 chunked scheduling traces. Research report and Lab 10 added in docs/research_report.md. No runtime code changed; pretrained/hardware gates pending.

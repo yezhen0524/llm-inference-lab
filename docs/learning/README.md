@@ -21,3 +21,7 @@ Read [the new practice lab](practice_v080.md) after the core workbook. It includ
 ## V0.9 capstone and interview lab
 
 Read [the new capstone](practice_v090.md) after the previous practical lab. It includes a worked calculation, independent coding task, verified reference snippet, controlled research/design exercise and interview questions with answers.
+
+## Lab 10 — evidence review and research defense
+
+Read [the research report, section 8](../research_report.md#8-independent-learning-lab-10--defend-the-evidence). Recompute paired timing ratios from raw data, defend the optimization and propose one controlled extension before making a resume claim.
