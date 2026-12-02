@@ -1,6 +1,6 @@
 # LLM Inference Lab
 
-Controlled experiments in autoregressive decoding and inference performance. Independent from any serving gateway repository. Status: v0.3.0, experimental CPU baseline, not a production inference engine.
+Controlled experiments in autoregressive decoding and inference performance. Independent from any serving gateway repository. Status: v0.4.0, experimental CPU baseline, not a production inference engine.
 
 ## Research question
 
@@ -43,7 +43,7 @@ Install compatible Transformers in the intended environment only after checking 
 python -m inference.hf_benchmark --model D:\Models\Qwen2.5-0.5B-Instruct --device xpu --dtype float32 --lengths 32 128 --steps 16 --out artifacts/hf_xpu.json
 ```
 
-This path measures total generation latency (not individual token latency); cached and uncached greedy outputs are compared. Any mismatch is recorded rather than hidden. Model-specific support and memory capacity must be checked first.
+This path measures instrumented token callback and total generation latency; cached and uncached greedy outputs are compared. Any mismatch is recorded rather than hidden. Model-specific support and memory capacity must be checked first.
 
 ## v0.2.0: static KV cache
 
@@ -63,3 +63,7 @@ References: [PyTorch XPU](https://docs.pytorch.org/docs/stable/notes/get_start_x
 `python -m inference.schedule_benchmark --out artifacts/schedule.json` runs actual toy-decoder forwards using FCFS static or continuous admission. Equal cache offsets/chunk lengths share a batch; unequal shapes use separate forwards. All output IDs match independent decoding. At capacity four, logical rounds fall from 28 to 14 but forward calls increase from 36 to 46. Logical rounds are not measured latency. 17 CPU tests; see `results/schedule_cpu.json` and `docs/learning/scheduling.md`.
 
 The committed `results/schedule_cpu.json` is a readable summary; `results/schedule_cpu.json.gz` preserves every original row/trace losslessly. Reproduction commands write uncompressed full JSON.
+
+## v0.4.0: instrumented real-model benchmark path
+
+The optional `inference.hf_benchmark` now records batch-one generated-token callback timestamps, checks callback IDs against returned IDs, supports a pinned `--revision`, requires safetensors, and defaults to local-only model loading. Tests exercise actual toy-decoder forwards through a compatible streamer contract. Transformers and pretrained weights are absent in the current Linux environment: actual Hugging Face integration, XPU and CUDA remain unverified. Timing includes callback transfers and synchronization; it is not uninstrumented engine throughput. See [handoff](HANDOFF.md).

@@ -17,3 +17,8 @@
 - 17/17 tests; eight heterogeneous requests compared with independent cached decoding, both policies and two capacities.
 - Continuous versus static: capacity 2, 24 versus 35 logical rounds; capacity 4, 14 versus 28. Forward calls at capacity 4 increase from 36 to 46. No wall-clock speedup claim. Dynamic tensor copies and shape grouping are correctness-oriented, not paged KV or production continuous batching.
 - Next: real model benchmarks, cost-aware scheduling, GPU and memory analysis. No GPU or model weights used.
+
+## v0.4.0 — Linux CPU
+
+- 20/20 pytest tests passed; new token-timing tests use actual toy-decoder forwards, validate prompt exclusion and callback/returned ID matching. Optional HF script syntax checked.
+- Transformers and pretrained weights absent; actual pretrained benchmark and accelerator results pending. No new speedup claim.
