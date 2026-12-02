@@ -1,0 +1,165 @@
+{
+  "scope": "random-weight CPU model; whole-scheduler wall time; logical arrivals and first-token rounds; not GPU latency",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "torch": "2.10.0+cpu",
+  "threads": 1,
+  "seed": 42,
+  "model": {
+    "vocab": 64,
+    "width": 64,
+    "heads": 4,
+    "layers": 2,
+    "max_seq": 256
+  },
+  "slots": 4,
+  "kv_budget": 512,
+  "token_budget": 32,
+  "warmups": 2,
+  "repeats": 5,
+  "workloads": {
+    "mixed": [
+      [
+        16,
+        4
+      ],
+      [
+        32,
+        12
+      ],
+      [
+        8,
+        3
+      ],
+      [
+        24,
+        7
+      ],
+      [
+        16,
+        4
+      ],
+      [
+        32,
+        10
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        24,
+        6
+      ]
+    ],
+    "long": [
+      [
+        64,
+        8
+      ],
+      [
+        96,
+        12
+      ],
+      [
+        48,
+        4
+      ],
+      [
+        128,
+        8
+      ],
+      [
+        64,
+        8
+      ],
+      [
+        96,
+        12
+      ],
+      [
+        48,
+        4
+      ],
+      [
+        128,
+        8
+      ]
+    ]
+  },
+  "correctness": "all greedy IDs match independent cached decoding",
+  "summary": [
+    {
+      "workload": "mixed",
+      "chunk_cap": 4,
+      "median_ms": 42.71415500079456,
+      "min_ms": 40.42686100001447,
+      "max_ms": 43.17299599824764,
+      "rounds": 24,
+      "forwards": 74,
+      "mean_first_rounds": 8.375,
+      "mean_finish_rounds": 13.375,
+      "peak_reserved": 133
+    },
+    {
+      "workload": "mixed",
+      "chunk_cap": 16,
+      "median_ms": 28.726734999509063,
+      "min_ms": 27.370986999812885,
+      "max_ms": 29.74096900106815,
+      "rounds": 17,
+      "forwards": 53,
+      "mean_first_rounds": 3.75,
+      "mean_finish_rounds": 8.75,
+      "peak_reserved": 133
+    },
+    {
+      "workload": "mixed",
+      "chunk_cap": 32,
+      "median_ms": 27.667233000101987,
+      "min_ms": 26.753741998618352,
+      "max_ms": 30.074293001234764,
+      "rounds": 15,
+      "forwards": 50,
+      "mean_first_rounds": 3.25,
+      "mean_finish_rounds": 8.25,
+      "peak_reserved": 133
+    },
+    {
+      "workload": "long",
+      "chunk_cap": 4,
+      "median_ms": 125.98056000024371,
+      "min_ms": 122.79640799897606,
+      "max_ms": 137.76038400101243,
+      "rounds": 78,
+      "forwards": 196,
+      "mean_first_rounds": 33.875,
+      "mean_finish_rounds": 40.875,
+      "peak_reserved": 428
+    },
+    {
+      "workload": "long",
+      "chunk_cap": 16,
+      "median_ms": 61.266098000487546,
+      "min_ms": 60.065252999265795,
+      "max_ms": 67.8000530006102,
+      "rounds": 37,
+      "forwards": 99,
+      "mean_first_rounds": 13.625,
+      "mean_finish_rounds": 20.625,
+      "peak_reserved": 420
+    },
+    {
+      "workload": "long",
+      "chunk_cap": 32,
+      "median_ms": 54.60480399960943,
+      "min_ms": 51.83093099913094,
+      "max_ms": 55.416785000488744,
+      "rounds": 30,
+      "forwards": 84,
+      "mean_first_rounds": 10.875,
+      "mean_finish_rounds": 17.875,
+      "peak_reserved": 420
+    }
+  ],
+  "raw_archive": "chunked_cpu.json.gz"
+}

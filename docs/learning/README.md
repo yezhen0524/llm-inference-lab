@@ -13,3 +13,7 @@ Goal: independently explain and reproduce the decoder, cache mechanisms and sche
 | 7 | Research protocol and interview | `HANDOFF.md`, `docs/experiment_protocol.md` | defend evidence and limits |
 
 Read [the workbook](workbook.md) for worked problems, solutions, source tours and hands-on tasks. Allow roughly 14–18 focused hours, at your own pace. All required exercises use the random-weight CPU decoder, not a pretrained model. Use the existing XPU environment only after exams and verify device support before changing dependencies.
+
+## V0.8 independent coding lab
+
+Read [the new practice lab](practice_v080.md) after the core workbook. It includes a worked hand calculation, two independent coding tasks, runnable reference solutions and an open challenge.

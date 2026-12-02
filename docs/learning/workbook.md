@@ -85,3 +85,7 @@ Learn from this repository's actual experiments. English technical terms are pri
 **Interview check.** (1) Why cache K/V not Q? (2) Why still read history? (3) Why is static cache not PagedAttention? (4) Why might more slots not improve real throughput? (5) How do you validate an optimization? Answers: (1) each decode needs new query and prior keys/values; old queries are not needed for next attention; (2) current query attends to historical keys/values; (3) fixed per-sequence storage differs from paged block management; (4) shapes/copies/compute/memory may dominate; (5) compare logits or outputs, invariants, controlled paired repeated trials, independent profiler evidence and report limitations.
 
 **Exit checklist.** Hand calculate tensor shapes and KV bytes, reproduce tests, trace cache/scheduler source, independently implement one small tested improvement, read raw experimental results, distinguish logical from physical quantities and discuss actual pretrained/GPU limitations. Use honest portfolio claims. Future XPU/CUDA and production framework work remains a separate validation gate.
+
+## Next practical lab (V0.8)
+
+Continue with [the independent coding lab](practice_v080.md): work through the example, write your solution before reading the reference, run its tests, then try the extension.

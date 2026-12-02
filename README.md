@@ -1,6 +1,6 @@
 # LLM Inference Lab
 
-Controlled experiments in autoregressive decoding and inference performance. Independent from any serving gateway repository. Status: v0.7.0, experimental CPU baseline, not a production inference engine.
+Controlled experiments in autoregressive decoding and inference performance. Independent from any serving gateway repository. Status: v0.8.0, experimental CPU baseline, not a production inference engine.
 
 ## Research question
 
@@ -81,3 +81,7 @@ Run `python -m inference.profile_benchmark`. The opt-in fast path skips schedule
 `python -m inference.operator_benchmark --repeats 7` runs seven paired profiler-free trials (no phase timers; copy accounting retained), then separate PyTorch CPU operator profiles for the long workload. Actual median 46.25/40.23 ms, speedup 1.150x. aten::cat calls 512/224, aten::clone 400/144, aten::copy_ 1040/784; remaining internal operations are not eliminated. Results in `results/operators_cpu.json` and full gzip archive. 28 local tests passed. One random-weight CPU workload, no statistical or GPU claim. No Transformers/weights in the local environment.
 
 Study [Learning roadmap](docs/learning/README.md) and [seven-lesson workbook](docs/learning/workbook.md): tensor shapes, KV memory, benchmarking, scheduling, profiling, research design and interview practice.
+
+## v0.8.0: chunked prefill
+
+`python -m inference.chunked_benchmark --repeats 5` evaluates decode-first budget allocation and prefill chunks with actual grouped forwards. Prompts can exceed the per-iteration token budget; full worst-case KV is reserved, intermediate prompt chunks emit nothing, and all greedy IDs match independent cached decoding. Two workloads, caps 4/16/32, 5 repetitions per cell. Long-workload median CPU wall time 125.98/61.27/54.60 ms; logical rounds 78/37/30, forward calls 196/99/84. Smaller chunks did not improve this workload. See `results/chunked_cpu.json` and lossless `.gz`, [independent lab](docs/learning/practice_v080.md). Budget priority is not measured physical per-request latency; no ragged/paged kernel, preemption, GPU or real-model claim. Transformers absent; Hugging Face DNS failed.

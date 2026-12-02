@@ -37,3 +37,12 @@
 
 - 28/28 local pytest tests passed. Seven paired profiler-free long-workload trials (copy accounting retained), 46.25/40.23 ms median baseline/fast path, 1.150x. Separate actual torch.profiler CPU traces summarized by operator: aten::cat 512/224, clone 400/144, copy_ 1040/784. All outputs and traces matched. One profile per mode, no GPU or statistical significance claim. Full raw results in gzip.
 - Seven-lesson learning workbook and roadmap added. Transformers/weights unavailable locally, real pretrained and accelerator validation pending; no paid compute or laptop changes.
+
+## v0.8.0 — Linux CPU
+
+- New `inference/chunked_prefill.py` decode-first budget allocation, strict FCFS full KV reservations and shape-grouped actual forwards. Six new tests verify output equality, over-budget prompts, no early emission, bounds, decode priority, grouped forwards and release.
+- Thirty measured CPU trials across mixed/long workloads, 4/16/32 chunk caps, five repeats per cell; all output IDs equal independent cached decode. Long workload 125.98/61.27/54.60 ms, 78/37/30 logical rounds, 196/99/84 forwards. No claim that larger chunks always improve GPU latency. Intermediate logits still computed; dynamic KV, no paged cache or preemption.
+- Learning Lab 8 includes hand example, independent correctness and trace-audit coding exercises with executed references.
+- Transformers absent, no cached weights; Hugging Face DNS failed. Real pretrained model, XPU/CUDA, production engines remain unverified.
+
+Local full regression: 34/34 passed. Remote CI must be checked for the exact latest commit.
