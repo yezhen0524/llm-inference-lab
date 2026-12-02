@@ -1,6 +1,6 @@
 # LLM Inference Lab
 
-Controlled experiments in autoregressive decoding and inference performance. Independent from any serving gateway repository. Status: v0.1.0, experimental CPU baseline, not a production inference engine.
+Controlled experiments in autoregressive decoding and inference performance. Independent from any serving gateway repository. Status: v0.2.0, experimental CPU baseline, not a production inference engine.
 
 ## Research question
 
@@ -44,6 +44,10 @@ python -m inference.hf_benchmark --model D:\Models\Qwen2.5-0.5B-Instruct --devic
 ```
 
 This path measures total generation latency (not individual token latency); cached and uncached greedy outputs are compared. Any mismatch is recorded rather than hidden. Model-specific support and memory capacity must be checked first.
+
+## v0.2.0: static KV cache
+
+Run `python -m inference.static_benchmark --device cpu --out artifacts/static.json`. The same decoder compares dynamic concatenation with fixed preallocation; allocation is included in TTFT. Five paired repeats at each context length are saved in `results/static_cpu.json`. Static cache was slightly slower at 128 tokens and modestly faster at 1024 tokens in this CPU run. See `docs/learning/static_cache.md` for interpretation. 13 CPU tests pass; GPU verification remains pending.
 
 ## Roadmap
 

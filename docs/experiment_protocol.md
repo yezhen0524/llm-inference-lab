@@ -18,3 +18,7 @@ For paired runs hold the random model weights, seed, prompt IDs, batch, dtype, d
 ## Next experiment
 
 Sweep context length and batch under memory constraints. Record errors/OOM rather than dropping failed configurations. Evaluate static preallocation versus dynamic concatenation as a potential next controlled change. If validated on a real model, compare output quality on a fixed evaluation dataset and include throughput under concurrent load. Use dedicated benchmark runs rather than shared services for measurements.
+
+## Static-cache extension (v0.2)
+
+`inference.static_benchmark` uses the same model, prompts, output length and alternating trial order. Static allocation occurs inside the timed interval, not before prefill. The capacity defaults to the exact number of consumed tokens, so final logical used and reserved tensor bytes coincide; a larger capacity reserves more than is used. Dynamic final tensor bytes do not capture transient copies or allocator peak; neither figure is peak device memory. Rows retain TTFT, decode and end-to-end times. Five repetitions are exploratory and do not establish significance.

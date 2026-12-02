@@ -1,11 +1,12 @@
 """A small randomly initialized causal decoder for controlled systems experiments.
 
-This is not a pretrained language model. Caches are dynamic concatenation, not PagedAttention.
+This is not a pretrained language model. Caches are dynamic concatenation or fixed preallocation, not PagedAttention.
 """
 from dataclasses import dataclass
 import math
 import torch
 from torch import nn
+from inference.static_cache import StaticLayerCache
 
 
 @dataclass(frozen=True)
@@ -33,7 +34,9 @@ class CausalAttention(nn.Module):
         b, t, w = x.shape
         q, k, v = self.qkv(x).reshape(b, t, 3, self.h, self.d).permute(2, 0, 3, 1, 4).unbind(0)
         offset = 0 if past is None else past[0].shape[-2]
-        if past is not None:
+        if isinstance(past, StaticLayerCache):
+            k, v = past.append(k, v)
+        elif past is not None:
             k = torch.cat((past[0], k), dim=-2)
             v = torch.cat((past[1], v), dim=-2)
         # For cached multi-token chunks, absolute positions preserve the causal mask.
@@ -42,7 +45,7 @@ class CausalAttention(nn.Module):
         score = (q @ k.transpose(-2, -1)) / math.sqrt(self.d)
         score = score.masked_fill(kj > qi, float('-inf'))
         y = torch.softmax(score, dim=-1) @ v
-        return self.out(y.transpose(1, 2).reshape(b, t, w)), (k, v)
+        return self.out(y.transpose(1, 2).reshape(b, t, w)), past if isinstance(past, StaticLayerCache) else (k, v)
 
 
 class Block(nn.Module):
