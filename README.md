@@ -1,0 +1,55 @@
+# LLM Inference Lab
+
+Controlled experiments in autoregressive decoding and inference performance. Independent from any serving gateway repository. Status: v0.1.0, experimental CPU baseline, not a production inference engine.
+
+## Research question
+
+How does reusing attention keys and values affect autoregressive decoding latency as context length changes? What memory cost does it introduce, and when do memory movement and scheduling become bottlenecks?
+
+## Quick start (existing Python / PyTorch environment)
+
+```powershell
+python -c "import torch; print(torch.__version__); print(torch.xpu.is_available() if hasattr(torch,'xpu') else False)"
+python -m pytest -q
+python -m inference.benchmark --device cpu --lengths 32 128 256 --steps 16 --repeats 5
+```
+
+Only install missing packages. Do not reinstall PyTorch over an existing XPU/CUDA build. The CPU test requires pytest; no weights or internet required. On Windows Intel Arc, activate your existing `pytorch_xpu` environment before using the explicit `--device xpu` command. On NVIDIA use `--device cuda`. Explicit unavailable accelerators raise an error instead of silently running on CPU.
+
+```powershell
+conda activate pytorch_xpu
+python -m inference.benchmark --device xpu --lengths 32 128 256 --steps 16 --repeats 5 --out artifacts/xpu.json
+```
+
+Do not interpret the CPU timing as Intel Arc or RTX 4060 performance. XPU/CUDA runs are not yet verified.
+
+## What is implemented
+
+- A randomly initialized decoder: token/position embeddings, pre-norm causal self-attention, residual blocks and MLP, greedy decoding.
+- Full-prefix recomputation versus per-layer dynamic KV cache with offset-aware causal masking.
+- Exact paired output checks, logits tolerance tests, multi-token cache chunks, causality and cache memory checks.
+- Synchronized wall-clock timing, first-token latency, decode interval, end-to-end throughput, median repeated experiments, environment metadata and raw rows.
+- Optional `inference.hf_benchmark` for a pretrained local Hugging Face model. This adapter is **not executed in the current environment** (Transformers and weights are not installed). It is deliberately separated from the verified baseline.
+
+## Verified baseline
+
+See [results/cpu_initial.json](results/cpu_initial.json) for actual CPU measurements, raw paired runs and metadata. Two layers, width 128, four heads, batch 1, FP32, 16 generated tokens, five repeats, two warmups. All paired greedy outputs matched. The decoder uses random weights: the experiment measures system behavior, not language quality. See [protocol](docs/experiment_protocol.md) for precise metric definitions and limitations.
+
+## Optional real model benchmark (after environment verification)
+
+Install compatible Transformers in the intended environment only after checking dependencies; don't change the accelerator build blindly. Use an already downloaded small causal LM and its tokenizer, e.g. Qwen2.5-0.5B-Instruct. The script defaults to local files only and never executes remote model code. `--allow-download` is an explicit opt-in.
+
+```powershell
+python -m inference.hf_benchmark --model D:\Models\Qwen2.5-0.5B-Instruct --device xpu --dtype float32 --lengths 32 128 --steps 16 --out artifacts/hf_xpu.json
+```
+
+This path measures total generation latency (not individual token latency); cached and uncached greedy outputs are compared. Any mismatch is recorded rather than hidden. Model-specific support and memory capacity must be checked first.
+
+## Roadmap
+
+1. Reproduce the baseline on Windows XPU, save hardware and software versions, then compare CPU/CUDA under controlled configurations.
+2. Validate real pretrained-model results and measure precision/quality tradeoffs; use isolated environments for quantization dependencies.
+3. Evaluate vLLM / SGLang in supported environments, with fixed model revision, workload and output lengths; use framework-specific profiler data.
+4. Identify a bottleneck (dynamic cache copy or scheduling), implement one bounded optimization, compare correctness, latency, throughput and peak memory, and publish a reproducible technical report. No claim of novelty until literature and baselines are checked.
+
+References: [PyTorch XPU](https://docs.pytorch.org/docs/stable/notes/get_start_xpu.html), [Transformers generation](https://huggingface.co/docs/transformers/main/en/main_classes/text_generation), [vLLM platform requirements](https://docs.vllm.ai/en/stable/getting_started/installation/gpu/).
