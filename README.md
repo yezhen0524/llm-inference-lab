@@ -1,6 +1,6 @@
 # LLM Inference Lab
 
-Controlled experiments in autoregressive decoding and inference performance. Independent from any serving gateway repository. Status: v0.5.0, experimental CPU baseline, not a production inference engine.
+Controlled experiments in autoregressive decoding and inference performance. Independent from any serving gateway repository. Status: v0.6.0, experimental CPU baseline, not a production inference engine.
 
 ## Research question
 
@@ -71,3 +71,7 @@ The optional `inference.hf_benchmark` now records batch-one generated-token call
 ## v0.5.0: budget-aware scheduling
 
 `python -m inference.budget_benchmark` runs a strict FCFS reservation baseline with caps on active slots, worst-case consumed KV tokens and input tokens per logical iteration. Real toy-decoder forwards; every generated ID agrees with independent decoding. Five paired repeats at 64/256 KV-token budgets (same 64 input-token budget, 4 slots): 35/14 logical rounds, 48/48 forwards, median wall time 27.81/29.23 ms. No speedup claim. `results/budget_cpu.json` summary and `results/budget_cpu.json.gz` full traces. 24 CPU tests passed. See `docs/learning/token_budget.md` and `HANDOFF.md`.
+
+## v0.6.0: CPU phase profiling and singleton fast path
+
+Run `python -m inference.profile_benchmark`. The opt-in fast path skips scheduler-side KV pack/split copies for singleton microbatches without changing admission, trace or output IDs. Five paired repeats across uniform, mixed and long workloads: 0.987x, 1.107x and 1.098x median instrumented speedups. Uniform has zero singleton groups; mixed/long have all singleton groups. See `results/profile_cpu.json` and lossless raw archive, `docs/learning/profiling.md`. 27 CPU tests passed. Manual phase timers, not torch.profiler or GPU profiling; copy bytes are logical scheduler tensor-copy output volume, not hardware traffic. Internal attention concatenation and GPU/real-model validation remain pending.

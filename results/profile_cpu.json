@@ -1,0 +1,96 @@
+{
+  "scope": "random-weight CPU model; instrumented wall time; logical scheduler-level KV copy volume, not measured memory traffic",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "torch": "2.10.0+cpu",
+  "threads": 1,
+  "seed": 42,
+  "model": {
+    "vocab": 64,
+    "width": 64,
+    "heads": 4,
+    "layers": 2,
+    "max_seq": 256
+  },
+  "slots": 4,
+  "kv_budget": 512,
+  "token_budget": 256,
+  "warmups": 2,
+  "repeats": 5,
+  "summary": [
+    {
+      "workload": "uniform",
+      "baseline_ms": 21.638960000018415,
+      "fastpath_ms": 21.933397999418958,
+      "speedup": 0.9865758146818682,
+      "baseline_copy_bytes": 2367488,
+      "fastpath_copy_bytes": 2367488,
+      "forwards": 32,
+      "singleton_groups": 0
+    },
+    {
+      "workload": "mixed",
+      "baseline_ms": 29.55535199998849,
+      "fastpath_ms": 26.690517999668373,
+      "speedup": 1.107335271662982,
+      "baseline_copy_bytes": 2553856,
+      "fastpath_copy_bytes": 0,
+      "forwards": 48,
+      "singleton_groups": 48
+    },
+    {
+      "workload": "long",
+      "baseline_ms": 44.91441800018947,
+      "fastpath_ms": 40.89489199941454,
+      "speedup": 1.0982891946708766,
+      "baseline_copy_bytes": 11575296,
+      "fastpath_copy_bytes": 0,
+      "forwards": 64,
+      "singleton_groups": 64
+    }
+  ],
+  "phase_medians_ms": {
+    "uniform": {
+      "baseline": {
+        "pack": 0.7768310015308089,
+        "forward": 18.157796997911646,
+        "unpack": 2.2996430025159498,
+        "other": 0.3472900043561822
+      },
+      "fastpath": {
+        "pack": 0.810372999694664,
+        "forward": 17.937320999408257,
+        "unpack": 2.7219950015933136,
+        "other": 0.3802209994319128
+      }
+    },
+    "mixed": {
+      "baseline": {
+        "pack": 1.0273900034007966,
+        "forward": 25.307904000328563,
+        "unpack": 2.727599998252117,
+        "other": 0.42839100751734804
+      },
+      "fastpath": {
+        "pack": 0.08424900261161383,
+        "forward": 24.674992998370726,
+        "unpack": 1.3501049988917657,
+        "other": 0.41896600214386126
+      }
+    },
+    "long": {
+      "baseline": {
+        "pack": 1.8917200013675028,
+        "forward": 38.6539770042873,
+        "unpack": 3.913037996426283,
+        "other": 0.5448340079965419
+      },
+      "fastpath": {
+        "pack": 0.13871999726688955,
+        "forward": 38.173787001142045,
+        "unpack": 1.711636006803019,
+        "other": 0.5711120020350791
+      }
+    }
+  },
+  "raw_archive": "profile_cpu.json.gz"
+}

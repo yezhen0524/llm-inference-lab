@@ -27,3 +27,8 @@
 
 - 24/24 pytest tests passed; budget bounds, no FCFS bypass, release and impossible request rejection tested. Actual paired toy-model computation: KV budget 64/256, 35/14 rounds, 48/48 forwards, peak reserved 62/133 tokens, median 27.81/29.23 ms. All output IDs match independent decoding. Logical arrivals, not physical per-request latency or allocated GPU memory.
 - Real pretrained models, XPU/CUDA, chunked prefill, paged cache, production scheduler and GPU profiling still pending.
+
+## v0.6.0 — Linux CPU
+
+- 27/27 tests; singleton fast path preserves outputs and scheduling traces. 30 paired instrumented runs across three workloads: uniform 21.64/21.93 ms, mixed 29.56/26.69 ms, long 44.91/40.89 ms (baseline/fast path medians). Logical scheduler KV copy volume mixed 2553856 -> 0 bytes; long 11575296 -> 0. No claim of eliminating internal model cache copies, GPU speedup or statistical significance.
+- Manual CPU phase timers measure packing, forward, unpacking and residual time; byte counting overhead included. Fast path is opt-in. Actual pretrained models, hardware profiling, GPU memory peaks and paged KV remain pending.
