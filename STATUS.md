@@ -11,3 +11,9 @@
 - 13/13 tests; dynamic/static greedy equality for every benchmark pair; chunked logits and stable storage pointers verified.
 - 30 timed runs, 128/512/1024 context tokens, 32 generated tokens, batch 1. Static vs dynamic median speedups: 0.961x, 1.0152x, 1.0437x.
 - These are CPU measurements on a random-weight decoder, not proof of GPU or production speedup. XPU/CUDA and real pretrained models remain pending.
+
+## v0.3.0 — Linux CPU
+
+- 17/17 tests; eight heterogeneous requests compared with independent cached decoding, both policies and two capacities.
+- Continuous versus static: capacity 2, 24 versus 35 logical rounds; capacity 4, 14 versus 28. Forward calls at capacity 4 increase from 36 to 46. No wall-clock speedup claim. Dynamic tensor copies and shape grouping are correctness-oriented, not paged KV or production continuous batching.
+- Next: real model benchmarks, cost-aware scheduling, GPU and memory analysis. No GPU or model weights used.

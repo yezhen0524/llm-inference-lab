@@ -1,0 +1,199 @@
+{
+  "scope": "actual random-weight CPU decoder forwards; logical rounds, not measured GPU latency",
+  "torch": "2.10.0+cpu",
+  "seed": 42,
+  "requests": [
+    {
+      "id": "0",
+      "arrival": 0,
+      "prompt": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "steps": 2
+    },
+    {
+      "id": "1",
+      "arrival": 0,
+      "prompt": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "steps": 12
+    },
+    {
+      "id": "2",
+      "arrival": 1,
+      "prompt": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "steps": 3
+    },
+    {
+      "id": "3",
+      "arrival": 1,
+      "prompt": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "steps": 7
+    },
+    {
+      "id": "4",
+      "arrival": 2,
+      "prompt": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "steps": 4
+    },
+    {
+      "id": "5",
+      "arrival": 2,
+      "prompt": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "steps": 10
+    },
+    {
+      "id": "6",
+      "arrival": 3,
+      "prompt": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "steps": 2
+    },
+    {
+      "id": "7",
+      "arrival": 3,
+      "prompt": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "steps": 6
+    }
+  ],
+  "correctness": "all outputs match independent cached decoding",
+  "cases": [
+    {
+      "policy": "static",
+      "capacity": 2,
+      "finish_tick": 35,
+      "summary": {
+        "rounds": 35,
+        "forward_calls": 46,
+        "output_tokens": 46,
+        "mean_first_token_rounds": 14.5,
+        "mean_completion_rounds": 19.25,
+        "slot_utilization": 0.6571428571428571
+      }
+    },
+    {
+      "policy": "continuous",
+      "capacity": 2,
+      "finish_tick": 24,
+      "summary": {
+        "rounds": 24,
+        "forward_calls": 46,
+        "output_tokens": 46,
+        "mean_first_token_rounds": 7.625,
+        "mean_completion_rounds": 12.375,
+        "slot_utilization": 0.9583333333333334
+      }
+    },
+    {
+      "policy": "static",
+      "capacity": 4,
+      "finish_tick": 28,
+      "summary": {
+        "rounds": 28,
+        "forward_calls": 36,
+        "output_tokens": 46,
+        "mean_first_token_rounds": 11,
+        "mean_completion_rounds": 15.75,
+        "slot_utilization": 0.4107142857142857
+      }
+    },
+    {
+      "policy": "continuous",
+      "capacity": 4,
+      "finish_tick": 14,
+      "summary": {
+        "rounds": 14,
+        "forward_calls": 46,
+        "output_tokens": 46,
+        "mean_first_token_rounds": 2.25,
+        "mean_completion_rounds": 7,
+        "slot_utilization": 0.8214285714285714
+      }
+    }
+  ],
+  "raw_archive": "schedule_cpu.json.gz"
+}

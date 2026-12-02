@@ -1,6 +1,6 @@
 # LLM Inference Lab
 
-Controlled experiments in autoregressive decoding and inference performance. Independent from any serving gateway repository. Status: v0.2.0, experimental CPU baseline, not a production inference engine.
+Controlled experiments in autoregressive decoding and inference performance. Independent from any serving gateway repository. Status: v0.3.0, experimental CPU baseline, not a production inference engine.
 
 ## Research question
 
@@ -57,3 +57,9 @@ Run `python -m inference.static_benchmark --device cpu --out artifacts/static.js
 4. Identify a bottleneck (dynamic cache copy or scheduling), implement one bounded optimization, compare correctness, latency, throughput and peak memory, and publish a reproducible technical report. No claim of novelty until literature and baselines are checked.
 
 References: [PyTorch XPU](https://docs.pytorch.org/docs/stable/notes/get_start_xpu.html), [Transformers generation](https://huggingface.co/docs/transformers/main/en/main_classes/text_generation), [vLLM platform requirements](https://docs.vllm.ai/en/stable/getting_started/installation/gpu/).
+
+## v0.3.0: iteration-level admission
+
+`python -m inference.schedule_benchmark --out artifacts/schedule.json` runs actual toy-decoder forwards using FCFS static or continuous admission. Equal cache offsets/chunk lengths share a batch; unequal shapes use separate forwards. All output IDs match independent decoding. At capacity four, logical rounds fall from 28 to 14 but forward calls increase from 36 to 46. Logical rounds are not measured latency. 17 CPU tests; see `results/schedule_cpu.json` and `docs/learning/scheduling.md`.
+
+The committed `results/schedule_cpu.json` is a readable summary; `results/schedule_cpu.json.gz` preserves every original row/trace losslessly. Reproduction commands write uncompressed full JSON.
