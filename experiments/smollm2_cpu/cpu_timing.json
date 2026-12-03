@@ -1,0 +1,1002 @@
+{
+  "model": "../pretrained_gate/snapshot",
+  "revision": null,
+  "resolved_commit": null,
+  "timing_scope": "instrumented batch-one streamer; CPU transfer and synchronization included",
+  "device": {
+    "device": "cpu",
+    "device_name": "CPU",
+    "torch": "2.8.0+cpu",
+    "threads": 2
+  },
+  "dtype": "float32",
+  "transformers": "4.55.4",
+  "steps": 8,
+  "repeats": 5,
+  "warmup": 1,
+  "summary": [
+    {
+      "prompt_tokens": 32,
+      "full_median_seconds": 0.9374225310000384,
+      "cache_median_seconds": 0.5256169389999741,
+      "speedup": 1.7834709299581468,
+      "all_paired_outputs_match": true
+    },
+    {
+      "prompt_tokens": 128,
+      "full_median_seconds": 2.0484302889999526,
+      "cache_median_seconds": 0.6602797269999883,
+      "speedup": 3.102367383452906,
+      "all_paired_outputs_match": true
+    },
+    {
+      "prompt_tokens": 512,
+      "full_median_seconds": 9.149647352000102,
+      "cache_median_seconds": 1.595485544999974,
+      "speedup": 5.7347102771778795,
+      "all_paired_outputs_match": true
+    }
+  ],
+  "rows": [
+    {
+      "prompt_tokens": 32,
+      "repeat": 0,
+      "use_cache": false,
+      "paired_greedy_match": true,
+      "seconds": 0.8726157749999857,
+      "tokens_per_second": 9.167837929586057,
+      "generated_ids": [
+        [
+          284,
+          1023,
+          32520,
+          4601,
+          30081,
+          30,
+          216,
+          36971
+        ]
+      ],
+      "first_token_seconds": 0.10392086299998482,
+      "token_timestamps_seconds": [
+        0.10392086299998482,
+        0.2082086979999076,
+        0.3091822569999749,
+        0.4187446049998016,
+        0.5190871529998731,
+        0.6322051919999012,
+        0.7521805429998949,
+        0.8724876419998964
+      ],
+      "mean_decode_interval_seconds": 0.10979525414284451
+    },
+    {
+      "prompt_tokens": 32,
+      "repeat": 0,
+      "use_cache": true,
+      "paired_greedy_match": true,
+      "seconds": 0.5256169389999741,
+      "tokens_per_second": 15.220209636357238,
+      "generated_ids": [
+        [
+          284,
+          1023,
+          32520,
+          4601,
+          30081,
+          30,
+          216,
+          36971
+        ]
+      ],
+      "first_token_seconds": 0.11627494100002878,
+      "token_timestamps_seconds": [
+        0.11627494100002878,
+        0.17413588399995206,
+        0.2373918020000474,
+        0.2987284149999141,
+        0.35581231599985585,
+        0.4129401139998663,
+        0.4690911889999825,
+        0.5254577289999816
+      ],
+      "mean_decode_interval_seconds": 0.058454683999993255
+    },
+    {
+      "prompt_tokens": 32,
+      "repeat": 1,
+      "use_cache": true,
+      "paired_greedy_match": true,
+      "seconds": 0.49911647100020673,
+      "tokens_per_second": 16.02832297633529,
+      "generated_ids": [
+        [
+          284,
+          1023,
+          32520,
+          4601,
+          30081,
+          30,
+          216,
+          36971
+        ]
+      ],
+      "first_token_seconds": 0.10661914100001013,
+      "token_timestamps_seconds": [
+        0.10661914100001013,
+        0.1648329570000442,
+        0.22222341000019696,
+        0.27789637400019274,
+        0.3354014100000313,
+        0.3900011260000156,
+        0.44515014000012343,
+        0.49896569400016233
+      ],
+      "mean_decode_interval_seconds": 0.056049507571450316
+    },
+    {
+      "prompt_tokens": 32,
+      "repeat": 1,
+      "use_cache": false,
+      "paired_greedy_match": true,
+      "seconds": 0.9230120030001672,
+      "tokens_per_second": 8.667276236925114,
+      "generated_ids": [
+        [
+          284,
+          1023,
+          32520,
+          4601,
+          30081,
+          30,
+          216,
+          36971
+        ]
+      ],
+      "first_token_seconds": 0.10098192100008418,
+      "token_timestamps_seconds": [
+        0.10098192100008418,
+        0.20956015600017963,
+        0.32490967100011403,
+        0.4388581840000825,
+        0.549610136000183,
+        0.6689220650000607,
+        0.7870350270000017,
+        0.9228792530000192
+      ],
+      "mean_decode_interval_seconds": 0.11741390457141929
+    },
+    {
+      "prompt_tokens": 32,
+      "repeat": 2,
+      "use_cache": false,
+      "paired_greedy_match": true,
+      "seconds": 0.9527511240000877,
+      "tokens_per_second": 8.396736354833482,
+      "generated_ids": [
+        [
+          284,
+          1023,
+          32520,
+          4601,
+          30081,
+          30,
+          216,
+          36971
+        ]
+      ],
+      "first_token_seconds": 0.10000175400000444,
+      "token_timestamps_seconds": [
+        0.10000175400000444,
+        0.20762329600006524,
+        0.3336855329998798,
+        0.44591940000009345,
+        0.5589976349999688,
+        0.6983241420000468,
+        0.8237879569999222,
+        0.952612304000013
+      ],
+      "mean_decode_interval_seconds": 0.12180150714285835
+    },
+    {
+      "prompt_tokens": 32,
+      "repeat": 2,
+      "use_cache": true,
+      "paired_greedy_match": true,
+      "seconds": 0.5412749330000679,
+      "tokens_per_second": 14.77991961619068,
+      "generated_ids": [
+        [
+          284,
+          1023,
+          32520,
+          4601,
+          30081,
+          30,
+          216,
+          36971
+        ]
+      ],
+      "first_token_seconds": 0.1286262030000671,
+      "token_timestamps_seconds": [
+        0.1286262030000671,
+        0.1889029339999979,
+        0.25016432400002486,
+        0.3089536269999371,
+        0.3697856200001297,
+        0.4274385999999595,
+        0.4854403750000529,
+        0.5411199390000547
+      ],
+      "mean_decode_interval_seconds": 0.0589276765714268
+    },
+    {
+      "prompt_tokens": 32,
+      "repeat": 3,
+      "use_cache": true,
+      "paired_greedy_match": true,
+      "seconds": 0.5170146769999064,
+      "tokens_per_second": 15.4734485419675,
+      "generated_ids": [
+        [
+          284,
+          1023,
+          32520,
+          4601,
+          30081,
+          30,
+          216,
+          36971
+        ]
+      ],
+      "first_token_seconds": 0.10398572000008244,
+      "token_timestamps_seconds": [
+        0.10398572000008244,
+        0.16375970800004325,
+        0.22205077900002834,
+        0.2810070040000028,
+        0.3380267980001008,
+        0.3956850760000634,
+        0.45623857900000075,
+        0.5168268039999475
+      ],
+      "mean_decode_interval_seconds": 0.05897729771426644
+    },
+    {
+      "prompt_tokens": 32,
+      "repeat": 3,
+      "use_cache": false,
+      "paired_greedy_match": true,
+      "seconds": 0.9374225310000384,
+      "tokens_per_second": 8.534038531659395,
+      "generated_ids": [
+        [
+          284,
+          1023,
+          32520,
+          4601,
+          30081,
+          30,
+          216,
+          36971
+        ]
+      ],
+      "first_token_seconds": 0.12614083600010417,
+      "token_timestamps_seconds": [
+        0.12614083600010417,
+        0.27276135100009924,
+        0.3752617720001581,
+        0.48168080200002805,
+        0.5902929979999954,
+        0.6980879210000239,
+        0.8063727240000844,
+        0.9372856150000644
+      ],
+      "mean_decode_interval_seconds": 0.11587782557142288
+    },
+    {
+      "prompt_tokens": 32,
+      "repeat": 4,
+      "use_cache": false,
+      "paired_greedy_match": true,
+      "seconds": 0.9580351860001883,
+      "tokens_per_second": 8.350423989540639,
+      "generated_ids": [
+        [
+          284,
+          1023,
+          32520,
+          4601,
+          30081,
+          30,
+          216,
+          36971
+        ]
+      ],
+      "first_token_seconds": 0.10192764300018098,
+      "token_timestamps_seconds": [
+        0.10192764300018098,
+        0.20651167500000156,
+        0.3101317140001356,
+        0.43930489200010925,
+        0.5670075830000769,
+        0.7242606400000113,
+        0.8363691880001625,
+        0.9579140040000311
+      ],
+      "mean_decode_interval_seconds": 0.12228376585712145
+    },
+    {
+      "prompt_tokens": 32,
+      "repeat": 4,
+      "use_cache": true,
+      "paired_greedy_match": true,
+      "seconds": 0.545615522999924,
+      "tokens_per_second": 14.662339436411369,
+      "generated_ids": [
+        [
+          284,
+          1023,
+          32520,
+          4601,
+          30081,
+          30,
+          216,
+          36971
+        ]
+      ],
+      "first_token_seconds": 0.10960014699981002,
+      "token_timestamps_seconds": [
+        0.10960014699981002,
+        0.17239317600001414,
+        0.22956715299983443,
+        0.2960964359999707,
+        0.3566746469998634,
+        0.41829198300001735,
+        0.4821057919998566,
+        0.5454345399998601
+      ],
+      "mean_decode_interval_seconds": 0.0622620561428643
+    },
+    {
+      "prompt_tokens": 128,
+      "repeat": 0,
+      "use_cache": false,
+      "paired_greedy_match": true,
+      "seconds": 2.1283081510000557,
+      "tokens_per_second": 3.7588541848326504,
+      "generated_ids": [
+        [
+          30,
+          216,
+          36971,
+          260,
+          1986,
+          826,
+          3500,
+          20090
+        ]
+      ],
+      "first_token_seconds": 0.23430026300002282,
+      "token_timestamps_seconds": [
+        0.23430026300002282,
+        0.4711121129998901,
+        0.7711568039999293,
+        1.0334610340000836,
+        1.2958576149999317,
+        1.6013627929999075,
+        1.8438422970000374,
+        2.1277710219999335
+      ],
+      "mean_decode_interval_seconds": 0.27049582271427297
+    },
+    {
+      "prompt_tokens": 128,
+      "repeat": 0,
+      "use_cache": true,
+      "paired_greedy_match": true,
+      "seconds": 0.6419610729999476,
+      "tokens_per_second": 12.461814799167195,
+      "generated_ids": [
+        [
+          30,
+          216,
+          36971,
+          260,
+          1986,
+          826,
+          3500,
+          20090
+        ]
+      ],
+      "first_token_seconds": 0.24457740599996214,
+      "token_timestamps_seconds": [
+        0.24457740599996214,
+        0.30012403599994286,
+        0.35535716300000786,
+        0.4105284180000126,
+        0.46628363799982253,
+        0.5221114619998843,
+        0.5813983609998559,
+        0.641034075999869
+      ],
+      "mean_decode_interval_seconds": 0.05663666714284383
+    },
+    {
+      "prompt_tokens": 128,
+      "repeat": 1,
+      "use_cache": true,
+      "paired_greedy_match": true,
+      "seconds": 0.6355004879999342,
+      "tokens_per_second": 12.588503315202534,
+      "generated_ids": [
+        [
+          30,
+          216,
+          36971,
+          260,
+          1986,
+          826,
+          3500,
+          20090
+        ]
+      ],
+      "first_token_seconds": 0.2374718539999776,
+      "token_timestamps_seconds": [
+        0.2374718539999776,
+        0.29623827799991886,
+        0.35115216399981364,
+        0.4077803849997963,
+        0.46421683599987773,
+        0.5227117409999664,
+        0.5781388809998589,
+        0.6350678750000043
+      ],
+      "mean_decode_interval_seconds": 0.05679943157143238
+    },
+    {
+      "prompt_tokens": 128,
+      "repeat": 1,
+      "use_cache": false,
+      "paired_greedy_match": true,
+      "seconds": 2.0484302889999526,
+      "tokens_per_second": 3.905429461261098,
+      "generated_ids": [
+        [
+          30,
+          216,
+          36971,
+          260,
+          1986,
+          826,
+          3500,
+          20090
+        ]
+      ],
+      "first_token_seconds": 0.2310916859998997,
+      "token_timestamps_seconds": [
+        0.2310916859998997,
+        0.46417087800000445,
+        0.7723946799999339,
+        1.035055247999935,
+        1.2924990459998753,
+        1.5559387379998952,
+        1.8021862719999717,
+        2.048052380999934
+      ],
+      "mean_decode_interval_seconds": 0.2595658135714335
+    },
+    {
+      "prompt_tokens": 128,
+      "repeat": 2,
+      "use_cache": false,
+      "paired_greedy_match": true,
+      "seconds": 1.9419446520000747,
+      "tokens_per_second": 4.1195818798236745,
+      "generated_ids": [
+        [
+          30,
+          216,
+          36971,
+          260,
+          1986,
+          826,
+          3500,
+          20090
+        ]
+      ],
+      "first_token_seconds": 0.23298266899996634,
+      "token_timestamps_seconds": [
+        0.23298266899996634,
+        0.46240553500001624,
+        0.7094258980000632,
+        0.9448410070001501,
+        1.1769602580000083,
+        1.421456125000077,
+        1.7008373720000236,
+        1.9418251619999864
+      ],
+      "mean_decode_interval_seconds": 0.24412035614286
+    },
+    {
+      "prompt_tokens": 128,
+      "repeat": 2,
+      "use_cache": true,
+      "paired_greedy_match": true,
+      "seconds": 0.6602797269999883,
+      "tokens_per_second": 12.116076978992485,
+      "generated_ids": [
+        [
+          30,
+          216,
+          36971,
+          260,
+          1986,
+          826,
+          3500,
+          20090
+        ]
+      ],
+      "first_token_seconds": 0.26285556199991333,
+      "token_timestamps_seconds": [
+        0.26285556199991333,
+        0.3204200939999282,
+        0.3768338759998642,
+        0.43343418900008146,
+        0.4902306060000683,
+        0.5489472829999613,
+        0.604238586000065,
+        0.6594989929999429
+      ],
+      "mean_decode_interval_seconds": 0.0566633472857185
+    },
+    {
+      "prompt_tokens": 128,
+      "repeat": 3,
+      "use_cache": true,
+      "paired_greedy_match": true,
+      "seconds": 0.736666360000072,
+      "tokens_per_second": 10.859733027580107,
+      "generated_ids": [
+        [
+          30,
+          216,
+          36971,
+          260,
+          1986,
+          826,
+          3500,
+          20090
+        ]
+      ],
+      "first_token_seconds": 0.2739927099999022,
+      "token_timestamps_seconds": [
+        0.2739927099999022,
+        0.32992877499987117,
+        0.386464604999901,
+        0.4428583910000725,
+        0.4988338359999034,
+        0.5530855409999731,
+        0.609321829999999,
+        0.7361632209999698
+      ],
+      "mean_decode_interval_seconds": 0.06602435871429536
+    },
+    {
+      "prompt_tokens": 128,
+      "repeat": 3,
+      "use_cache": false,
+      "paired_greedy_match": true,
+      "seconds": 2.046212383000011,
+      "tokens_per_second": 3.909662587551625,
+      "generated_ids": [
+        [
+          30,
+          216,
+          36971,
+          260,
+          1986,
+          826,
+          3500,
+          20090
+        ]
+      ],
+      "first_token_seconds": 0.23655462200008515,
+      "token_timestamps_seconds": [
+        0.23655462200008515,
+        0.4868256180000117,
+        0.7672712109999793,
+        1.012318040000082,
+        1.2543470269999943,
+        1.5428420680000272,
+        1.8031750239999838,
+        2.0460887760000332
+      ],
+      "mean_decode_interval_seconds": 0.25850487914284975
+    },
+    {
+      "prompt_tokens": 128,
+      "repeat": 4,
+      "use_cache": false,
+      "paired_greedy_match": true,
+      "seconds": 2.0786005419997764,
+      "tokens_per_second": 3.8487433435879765,
+      "generated_ids": [
+        [
+          30,
+          216,
+          36971,
+          260,
+          1986,
+          826,
+          3500,
+          20090
+        ]
+      ],
+      "first_token_seconds": 0.26408134399980554,
+      "token_timestamps_seconds": [
+        0.26408134399980554,
+        0.4876096809998671,
+        0.7250302179998016,
+        0.9577863519998573,
+        1.2150187669999468,
+        1.4567991189999248,
+        1.700847642999861,
+        2.078425647999893
+      ],
+      "mean_decode_interval_seconds": 0.25919204342858393
+    },
+    {
+      "prompt_tokens": 128,
+      "repeat": 4,
+      "use_cache": true,
+      "paired_greedy_match": true,
+      "seconds": 0.6993556149998312,
+      "tokens_per_second": 11.439101693638266,
+      "generated_ids": [
+        [
+          30,
+          216,
+          36971,
+          260,
+          1986,
+          826,
+          3500,
+          20090
+        ]
+      ],
+      "first_token_seconds": 0.2911272049998388,
+      "token_timestamps_seconds": [
+        0.2911272049998388,
+        0.34693670000001475,
+        0.40318084099999396,
+        0.45842510599982234,
+        0.5152309850000165,
+        0.5771745769998233,
+        0.6381905260000167,
+        0.6983618229999138
+      ],
+      "mean_decode_interval_seconds": 0.05817637400001071
+    },
+    {
+      "prompt_tokens": 512,
+      "repeat": 0,
+      "use_cache": false,
+      "paired_greedy_match": true,
+      "seconds": 8.87038875799999,
+      "tokens_per_second": 0.9018770448797966,
+      "generated_ids": [
+        [
+          20090,
+          284,
+          1023,
+          32520,
+          4601,
+          30081,
+          30,
+          216
+        ]
+      ],
+      "first_token_seconds": 1.1708248100001128,
+      "token_timestamps_seconds": [
+        1.1708248100001128,
+        2.2497424570001385,
+        3.366735755000036,
+        4.44078162400001,
+        5.553906255000129,
+        6.776610391000077,
+        7.845272287000171,
+        8.870264070000076
+      ],
+      "mean_decode_interval_seconds": 1.099919894285709
+    },
+    {
+      "prompt_tokens": 512,
+      "repeat": 0,
+      "use_cache": true,
+      "paired_greedy_match": true,
+      "seconds": 1.4749291870000434,
+      "tokens_per_second": 5.423989212846029,
+      "generated_ids": [
+        [
+          20090,
+          284,
+          1023,
+          32520,
+          4601,
+          30081,
+          30,
+          216
+        ]
+      ],
+      "first_token_seconds": 1.0533963340001264,
+      "token_timestamps_seconds": [
+        1.0533963340001264,
+        1.1134986100000788,
+        1.1728078700000424,
+        1.23289185800013,
+        1.2927009019999787,
+        1.3524515270000848,
+        1.4129135350001434,
+        1.4736875139999484
+      ],
+      "mean_decode_interval_seconds": 0.0600415971428317
+    },
+    {
+      "prompt_tokens": 512,
+      "repeat": 1,
+      "use_cache": true,
+      "paired_greedy_match": true,
+      "seconds": 1.595485544999974,
+      "tokens_per_second": 5.014147589785986,
+      "generated_ids": [
+        [
+          20090,
+          284,
+          1023,
+          32520,
+          4601,
+          30081,
+          30,
+          216
+        ]
+      ],
+      "first_token_seconds": 1.1763763619999281,
+      "token_timestamps_seconds": [
+        1.1763763619999281,
+        1.243379485000105,
+        1.3014672429999337,
+        1.3602568989999781,
+        1.4187013650000608,
+        1.4790612990000227,
+        1.536785554000062,
+        1.5946119370000815
+      ],
+      "mean_decode_interval_seconds": 0.0597479392857362
+    },
+    {
+      "prompt_tokens": 512,
+      "repeat": 1,
+      "use_cache": false,
+      "paired_greedy_match": true,
+      "seconds": 9.149647352000102,
+      "tokens_per_second": 0.8743506380331926,
+      "generated_ids": [
+        [
+          20090,
+          284,
+          1023,
+          32520,
+          4601,
+          30081,
+          30,
+          216
+        ]
+      ],
+      "first_token_seconds": 1.1468068860001495,
+      "token_timestamps_seconds": [
+        1.1468068860001495,
+        2.3724482899999657,
+        3.5047042200001215,
+        4.585839824999994,
+        5.677779274000159,
+        6.779198616000031,
+        7.96504888100003,
+        9.149354220000077
+      ],
+      "mean_decode_interval_seconds": 1.1432210477142755
+    },
+    {
+      "prompt_tokens": 512,
+      "repeat": 2,
+      "use_cache": false,
+      "paired_greedy_match": true,
+      "seconds": 8.79510339500007,
+      "tokens_per_second": 0.9095970383415757,
+      "generated_ids": [
+        [
+          20090,
+          284,
+          1023,
+          32520,
+          4601,
+          30081,
+          30,
+          216
+        ]
+      ],
+      "first_token_seconds": 1.030376753000155,
+      "token_timestamps_seconds": [
+        1.030376753000155,
+        2.1439736780000658,
+        3.256600755000136,
+        4.349219070000117,
+        5.440203644000121,
+        6.527889840000171,
+        7.60616214300012,
+        8.794251250000116
+      ],
+      "mean_decode_interval_seconds": 1.1091249281428515
+    },
+    {
+      "prompt_tokens": 512,
+      "repeat": 2,
+      "use_cache": true,
+      "paired_greedy_match": true,
+      "seconds": 1.5935341429999426,
+      "tokens_per_second": 5.020287789340632,
+      "generated_ids": [
+        [
+          20090,
+          284,
+          1023,
+          32520,
+          4601,
+          30081,
+          30,
+          216
+        ]
+      ],
+      "first_token_seconds": 1.0252507140000944,
+      "token_timestamps_seconds": [
+        1.0252507140000944,
+        1.0856750230000216,
+        1.1456321759999355,
+        1.2959345229999144,
+        1.383990011999913,
+        1.4520119640001212,
+        1.5165227279999272,
+        1.5916618579999522
+      ],
+      "mean_decode_interval_seconds": 0.08091587771426541
+    },
+    {
+      "prompt_tokens": 512,
+      "repeat": 3,
+      "use_cache": true,
+      "paired_greedy_match": true,
+      "seconds": 1.8909200279999823,
+      "tokens_per_second": 4.230744759978858,
+      "generated_ids": [
+        [
+          20090,
+          284,
+          1023,
+          32520,
+          4601,
+          30081,
+          30,
+          216
+        ]
+      ],
+      "first_token_seconds": 1.3682617009999376,
+      "token_timestamps_seconds": [
+        1.3682617009999376,
+        1.444223885999918,
+        1.5169741299998805,
+        1.588676937999935,
+        1.6602412479999202,
+        1.7338021690000005,
+        1.8132888279999406,
+        1.889964326999916
+      ],
+      "mean_decode_interval_seconds": 0.07452894657142549
+    },
+    {
+      "prompt_tokens": 512,
+      "repeat": 3,
+      "use_cache": false,
+      "paired_greedy_match": true,
+      "seconds": 10.237915090999877,
+      "tokens_per_second": 0.7814090983263553,
+      "generated_ids": [
+        [
+          20090,
+          284,
+          1023,
+          32520,
+          4601,
+          30081,
+          30,
+          216
+        ]
+      ],
+      "first_token_seconds": 1.19448337599988,
+      "token_timestamps_seconds": [
+        1.19448337599988,
+        2.6281569489999583,
+        3.9691377159999774,
+        5.316257338999776,
+        6.542727162999881,
+        7.687241333999964,
+        9.028237337999826,
+        10.237784433999877
+      ],
+      "mean_decode_interval_seconds": 1.2919001511428567
+    },
+    {
+      "prompt_tokens": 512,
+      "repeat": 4,
+      "use_cache": false,
+      "paired_greedy_match": true,
+      "seconds": 9.952239678000069,
+      "tokens_per_second": 0.8038391617199901,
+      "generated_ids": [
+        [
+          20090,
+          284,
+          1023,
+          32520,
+          4601,
+          30081,
+          30,
+          216
+        ]
+      ],
+      "first_token_seconds": 1.3223171829999956,
+      "token_timestamps_seconds": [
+        1.3223171829999956,
+        2.6624336219999805,
+        3.8033302549999917,
+        5.033267096000145,
+        6.268348305000018,
+        7.470134327000096,
+        8.731460317000028,
+        9.951954827999998
+      ],
+      "mean_decode_interval_seconds": 1.2328053778571433
+    },
+    {
+      "prompt_tokens": 512,
+      "repeat": 4,
+      "use_cache": true,
+      "paired_greedy_match": true,
+      "seconds": 1.8321503249999296,
+      "tokens_per_second": 4.366453937124568,
+      "generated_ids": [
+        [
+          20090,
+          284,
+          1023,
+          32520,
+          4601,
+          30081,
+          30,
+          216
+        ]
+      ],
+      "first_token_seconds": 1.3416340259998378,
+      "token_timestamps_seconds": [
+        1.3416340259998378,
+        1.4099188029999823,
+        1.4744165749998501,
+        1.5434662049999588,
+        1.616363094999997,
+        1.6853993249999348,
+        1.7544141029998173,
+        1.8308142189998762
+      ],
+      "mean_decode_interval_seconds": 0.06988288471429119
+    }
+  ]
+}

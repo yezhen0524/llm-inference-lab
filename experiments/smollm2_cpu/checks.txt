@@ -1,0 +1,9 @@
+test_cache_trace (test_gate.Tests.test_cache_trace) ... ok
+test_logits (test_gate.Tests.test_logits) ... ok
+test_mismatch_and_absent_cache (test_gate.Tests.test_mismatch_and_absent_cache) ... ok
+test_prepare_and_verify (test_gate.Tests.test_prepare_and_verify) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.106s
+
+OK
