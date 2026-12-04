@@ -16,7 +16,7 @@ class Sequence:
 
 
 @torch.inference_mode()
-def schedule_chunked(model, requests, slots, kv_budget, token_budget, chunk_cap, *, skip_unused_logits=False):
+def schedule_chunked(model, requests, slots, kv_budget, token_budget, chunk_cap, *, skip_unused_logits=False, select_mixed_rows=False):
     """Strict FCFS admission; reserve full worst-case KV, prioritize active decode.
 
     Prefill chunks fill remaining token budget in admission order. Each request
@@ -62,9 +62,27 @@ def schedule_chunked(model, requests, slots, kv_budget, token_budget, chunk_cap,
                 ids=torch.cat([x[1] for x in group],dim=0)
                 past=None if offset==0 else tuple(tuple(torch.cat([x[0].past[i][j] for x in group],dim=0) for j in (0,1)) for i in range(c.layers))
             # Only skip if no member of this equal-shape group emits this round.
-            skip = skip_unused_logits and all(prefill and seq.prefilled+n<len(seq.request.prompt) for seq,_,prefill in group)
-            logits,cache=model(ids,past=past,use_cache=True,last_only=True,cache_only=skip)
-            tokens=[None]*len(group) if skip else logits[:,-1].argmax(dim=-1).tolist()
+            if not select_mixed_rows:
+                skip = skip_unused_logits and all(prefill and seq.prefilled+n<len(seq.request.prompt) for seq,_,prefill in group)
+                logits,cache=model(ids,past=past,use_cache=True,last_only=True,cache_only=skip)
+                tokens=[None]*len(group) if skip else logits[:,-1].argmax(dim=-1).tolist()
+            else:
+                emit_rows = [i for i,(seq,_,prefill) in enumerate(group)
+                             if not prefill or seq.prefilled+n == len(seq.request.prompt)]
+                skip = not emit_rows
+                mixed = 0 < len(emit_rows) < len(group)
+                kwargs = {}
+                if mixed:
+                    kwargs["output_rows"] = torch.tensor(emit_rows, device=device, dtype=torch.long)
+                logits,cache = model(ids,past=past,use_cache=True,last_only=True,cache_only=skip,**kwargs)
+                tokens = [None] * len(group)
+                if not skip:
+                    selected = logits[:,-1].argmax(dim=-1).tolist()
+                    if mixed:
+                        for idx,token in zip(emit_rows,selected):
+                            tokens[idx] = token
+                    else:
+                        tokens = selected
             for i,((s,_,is_prefill),token) in enumerate(zip(group,tokens)):
                 s.past=cache if len(group)==1 else tuple(tuple(t[i:i+1].clone() for t in pair) for pair in cache)
                 if is_prefill: s.prefilled+=n

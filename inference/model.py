@@ -72,7 +72,7 @@ class Decoder(nn.Module):
         self.norm = nn.LayerNorm(config.width)
         self.lm_head = nn.Linear(config.width, config.vocab, bias=False)
 
-    def forward(self, ids, past=None, use_cache=False, last_only=False, cache_only=False):
+    def forward(self, ids, past=None, use_cache=False, last_only=False, cache_only=False, output_rows=None):
         if ids.ndim != 2 or ids.shape[1] < 1: raise ValueError('ids must be nonempty [batch, seq]')
         if past is not None and not use_cache: raise ValueError('past requires use_cache=True')
         if cache_only and not use_cache: raise ValueError('cache_only requires use_cache=True')
@@ -87,6 +87,10 @@ class Decoder(nn.Module):
         # Intermediate prefill needs the layer KV tensors, not final vocabulary logits.
         if cache_only:
             return None, tuple(caches)
+        if output_rows is not None:
+            if not last_only or not use_cache:
+                raise ValueError('output_rows requires last_only and use_cache')
+            x = x.index_select(0, output_rows)
         # Only the last logits are needed for next-token decoding.
         return self.lm_head(self.norm(x[:, -1:] if last_only else x)), tuple(caches) if use_cache else None
 
