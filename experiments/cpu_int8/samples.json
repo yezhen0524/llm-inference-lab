@@ -1,0 +1,16 @@
+{
+  "quality_texts": [
+    "Before the first bus arrived, a mechanic walked along the platform and checked every door. A loose hinge on the last carriage made a faint clicking sound. She marked the carriage number in her notebook and called the depot.",
+    "The school library keeps a small shelf for books that need repair. Every Friday, volunteers mend torn covers and return the books to the main room. Borrowers can still reserve a title while the glue is drying.",
+    "During a dry summer the village measured water levels at three wells. The shallowest well fell quickly after a week without rain. The deeper wells changed more slowly, so the council kept recording the levels through September.",
+    "A programmer noticed that a dashboard showed unusually short response times during an outage. The chart included only successful requests. She added a separate counter for rejected work and recomputed the fraction that finished before the deadline.",
+    "Two trays of beans stood beside the same window. The gardener rotated one tray each morning and left the other facing east. At the end of the month the seedlings leaned in visibly different directions.",
+    "The pottery teacher placed a cracked bowl next to a finished one. Both had been shaped from the same clay. She asked her students to inspect the thickness of the walls before discussing the firing temperature.",
+    "When the ferry was delayed, a passenger wrote the new departure time on the noticeboard. The crew checked it against the harbour schedule. A second announcement reached travellers waiting at the far end of the pier.",
+    "A camera on a tripod recorded a blue marker moving across a table. The image coordinates changed even though the tripod stayed fixed. To recover the physical distance, the class first measured the scale of the scene."
+  ],
+  "timing_texts": [
+    "In the back room of a small bakery, workers prepare the dough before sunrise. They weigh each batch separately, record the temperature of the water, and let the covered bowls rest on the same wooden shelf until the first customers arrive at the front door.",
+    "At the science fair a student built a tiny bridge from strips of folded paper. To compare three designs fairly, she used the same span and added identical metal washers one at a time until the middle of the bridge began to sag under the load."
+  ]
+}

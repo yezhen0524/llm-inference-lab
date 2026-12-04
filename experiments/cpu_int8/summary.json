@@ -1,0 +1,76 @@
+{
+  "quality_positions": 324,
+  "top1_matches": 157,
+  "top1_fraction": 0.4845679012345679,
+  "mean_target_nll_nats": {
+    "fp32": 4.014176915360925,
+    "int8": 4.9523857406536
+  },
+  "int8_minus_fp32_nll_nats": 0.9382088252926755,
+  "unique_generation_inputs": 4,
+  "matching_first_ids": 0,
+  "identical_continuations": 0,
+  "int8_fraction_of_fp32_state_dict_bytes": 0.4084487942376486,
+  "latency": [
+    {
+      "passage": 0,
+      "context": 16,
+      "fp32_median_ms": 582.64,
+      "int8_median_ms": 308.12,
+      "paired_speedup_median": 1.914,
+      "paired_speedup_range": [
+        1.78,
+        2.017
+      ]
+    },
+    {
+      "passage": 0,
+      "context": 40,
+      "fp32_median_ms": 579.03,
+      "int8_median_ms": 296.728,
+      "paired_speedup_median": 1.952,
+      "paired_speedup_range": [
+        1.787,
+        2.092
+      ]
+    },
+    {
+      "passage": 1,
+      "context": 16,
+      "fp32_median_ms": 548.777,
+      "int8_median_ms": 301.106,
+      "paired_speedup_median": 1.866,
+      "paired_speedup_range": [
+        1.729,
+        1.942
+      ]
+    },
+    {
+      "passage": 1,
+      "context": 40,
+      "fp32_median_ms": 610.947,
+      "int8_median_ms": 296.05,
+      "paired_speedup_median": 2.004,
+      "paired_speedup_range": [
+        1.805,
+        2.264
+      ]
+    }
+  ],
+  "cached_teacher_forcing": {
+    "quality_positions": 324,
+    "fp32_int8_top1_matches": 253,
+    "incremental_vs_full_top1_matches": {
+      "fp32": 324,
+      "int8": 161
+    },
+    "top1_matches_observed_target": {
+      "fp32": 97,
+      "int8": 93
+    },
+    "mean_target_nll_nats": {
+      "fp32": 4.0141766713084195,
+      "int8": 4.338585294648016
+    }
+  }
+}
