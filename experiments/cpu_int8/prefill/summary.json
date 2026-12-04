@@ -1,0 +1,116 @@
+{
+  "passages": 8,
+  "sequential_vs_archive": {
+    "fp32": {
+      "positions": 324,
+      "matches": 324,
+      "max_abs_nll_difference": 0.0
+    },
+    "int8": {
+      "positions": 324,
+      "matches": 324,
+      "max_abs_nll_difference": 0.0
+    }
+  },
+  "prefill_boundary": {
+    "8": {
+      "positions": 8,
+      "fp32_int8_agree": 4,
+      "baseline_fp32_int8_agree_same_targets": 5,
+      "fp32_agrees_with_own_sequential": 8,
+      "int8_agrees_with_own_sequential": 5,
+      "fp32_observed_next_token_hits": 1,
+      "int8_observed_next_token_hits": 1,
+      "mean_target_nll_fp32": 4.55754089797847,
+      "mean_target_nll_int8": 5.237264516763389
+    },
+    "16": {
+      "positions": 8,
+      "fp32_int8_agree": 4,
+      "baseline_fp32_int8_agree_same_targets": 7,
+      "fp32_agrees_with_own_sequential": 8,
+      "int8_agrees_with_own_sequential": 3,
+      "fp32_observed_next_token_hits": 1,
+      "int8_observed_next_token_hits": 2,
+      "mean_target_nll_fp32": 3.7283736765384674,
+      "mean_target_nll_int8": 4.6814471408724785
+    }
+  },
+  "common_cached_suffix": {
+    "1": {
+      "positions": 196,
+      "fp32_int8_agree": 167,
+      "baseline_fp32_int8_agree_same_targets": 167,
+      "fp32_agrees_with_own_sequential": 196,
+      "int8_agrees_with_own_sequential": 196,
+      "fp32_observed_next_token_hits": 69,
+      "int8_observed_next_token_hits": 65,
+      "mean_target_nll_fp32": 3.6809323432175822,
+      "mean_target_nll_int8": 3.840643682531366
+    },
+    "8": {
+      "positions": 196,
+      "fp32_int8_agree": 155,
+      "baseline_fp32_int8_agree_same_targets": 167,
+      "fp32_agrees_with_own_sequential": 196,
+      "int8_agrees_with_own_sequential": 161,
+      "fp32_observed_next_token_hits": 69,
+      "int8_observed_next_token_hits": 65,
+      "mean_target_nll_fp32": 3.6809322534304836,
+      "mean_target_nll_int8": 3.822927040941253
+    },
+    "16": {
+      "positions": 196,
+      "fp32_int8_agree": 143,
+      "baseline_fp32_int8_agree_same_targets": 167,
+      "fp32_agrees_with_own_sequential": 196,
+      "int8_agrees_with_own_sequential": 151,
+      "fp32_observed_next_token_hits": 69,
+      "int8_observed_next_token_hits": 64,
+      "mean_target_nll_fp32": 3.6809324457961115,
+      "mean_target_nll_int8": 3.840924395980047
+    }
+  },
+  "common_agreements_by_passage": {
+    "1": [
+      19,
+      23,
+      21,
+      21,
+      20,
+      21,
+      20,
+      22
+    ],
+    "8": [
+      18,
+      19,
+      18,
+      22,
+      20,
+      19,
+      17,
+      22
+    ],
+    "16": [
+      18,
+      18,
+      21,
+      19,
+      16,
+      14,
+      17,
+      20
+    ]
+  },
+  "common_positions_by_passage": [
+    26,
+    26,
+    25,
+    26,
+    21,
+    22,
+    24,
+    26
+  ]
+}
