@@ -1,0 +1,32 @@
+[
+  {
+    "width": 1,
+    "target": "sm_89",
+    "cubin_bytes": 5744,
+    "sha256": "f1327cd75eb708a739a3a706b3a01bd982e99aba795a323d016cde6fac92ff3a"
+  },
+  {
+    "width": 5,
+    "target": "sm_89",
+    "cubin_bytes": 6768,
+    "sha256": "62f37a8c5bafec0ef53f2f613ff3af06e9d938d5cfeada6a874399eacf1aeef6"
+  },
+  {
+    "width": 64,
+    "target": "sm_89",
+    "cubin_bytes": 7984,
+    "sha256": "a6c801f41a9856c8dc38b20e0d74566d5c772e55a47a297568841dbdc19bcfa2"
+  },
+  {
+    "width": 257,
+    "target": "sm_89",
+    "cubin_bytes": 9392,
+    "sha256": "9030172fee32ac295754a346e9f2efcc440d92b31671fb7ea839124e53ab9a84"
+  },
+  {
+    "width": 1024,
+    "target": "sm_89",
+    "cubin_bytes": 11184,
+    "sha256": "cb2f19c43878b09e9b02df362b4cfe3453c955c0ac33cd253a8ec4d662a9502d"
+  }
+]
