@@ -35,5 +35,16 @@
       "row_stride": 1024,
       "max_abs_error": 4.76837158203125e-07
     }
-  ]
+  ],
+  "benchmark_input_check": {
+    "shape": [
+      256,
+      1024
+    ],
+    "seed": 42,
+    "max_abs_errors": {
+      "triton": 1.9073486328125e-06,
+      "torch": 1.9073486328125e-06
+    }
+  }
 }

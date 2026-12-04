@@ -15,7 +15,14 @@ On a CUDA-enabled Linux environment with the GPU visible, leave TRITON_INTERPRET
 
     python experiments/rmsnorm/check.py --device cuda --output rmsnorm-gpu.json
 
-The CUDA entry first cross-checks the cases and then times twenty alternating pairs on a 256 × 1024 tensor using CUDA events, ten warmup calls per implementation and fifty calls per timed interval. Both eager entry points return a freshly allocated output. The metric is elapsed time on the stream across each loop divided by the number of calls; host dispatch starvation can affect it. GPU timings are pending. Interpreter timing is deliberately omitted.
+The CUDA entry checks both implementations on the actual 256 × 1024 tensors passed to the timer. It copies those inputs to the host for the C++ reference before timing and saves the observed errors under benchmark_input_check. The CPU interpreter verified 262,144 FP32 outputs per implementation at this shape, with maximum absolute error 1.91e−6 for each. The CPU and CUDA random generators may produce different values for seed 42. A failed numerical check stops the run before timing.
+
+For Windows hosts, run this Linux harness inside an existing GPU-enabled Linux/WSL2 environment with a C++ compiler. The runner builds reference.cpp as a Linux shared object. In that environment, the following read-only checks confirm the compiler, Python libraries and GPU visibility before a CUDA run:
+
+    c++ --version
+    python -c "import torch, triton; print(torch.__version__, triton.__version__, torch.cuda.is_available())"
+
+After validation, the runner times twenty alternating pairs on the same 256 × 1024 tensor using CUDA events, ten warmup calls per implementation and fifty calls per timed interval. Both eager entry points return a freshly allocated output. The metric is elapsed time on the stream across each loop divided by the number of calls; host dispatch starvation can affect it. GPU timings are pending. Interpreter timing is deliberately omitted.
 
 ## Worked exercise
 

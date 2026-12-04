@@ -62,12 +62,33 @@ def suite(device, ref):
     return cases
 
 
-def paired_times():
-    torch.manual_seed(42)
-    x = torch.randn(256, 1024, device="cuda")
-    w = torch.randn(1024, device="cuda")
-    methods = {"triton": lambda: run_kernel(x, w),
-               "torch": lambda: torch.nn.functional.rms_norm(x, (1024,), w, eps=1e-5)}
+BENCHMARK_SHAPE = (256, 1024)
+
+
+def checked_benchmark_methods(device, reference):
+    rows, width = BENCHMARK_SHAPE
+    generator = torch.Generator(device=device).manual_seed(42)
+    x = torch.randn(rows, width, device=device, generator=generator)
+    weight = torch.randn(width, device=device, generator=generator)
+    methods = {
+        "triton": lambda: run_kernel(x, weight),
+        "torch": lambda: torch.nn.functional.rms_norm(x, (width,), weight, eps=1e-5),
+    }
+
+    # Hold the same input tensors for the checks, warm-ups and timed closures.
+    host_x, host_weight = x.cpu(), weight.cpu()
+    expected = torch.empty_like(host_x)
+    reference(host_x.data_ptr(), host_weight.data_ptr(), expected.data_ptr(),
+              rows, width, host_x.stride(0), 1e-5)
+    errors = {}
+    for name, run in methods.items():
+        actual = run().cpu()
+        torch.testing.assert_close(actual, expected, rtol=2e-5, atol=2e-6)
+        errors[name] = (actual - expected).abs().max().item()
+    return methods, {"shape": list(BENCHMARK_SHAPE), "seed": 42, "max_abs_errors": errors}
+
+
+def paired_times(methods):
     for fn in methods.values():
         for _ in range(10):
             fn()
@@ -85,7 +106,7 @@ def paired_times():
             end.synchronize()
             row[name] = start.elapsed_time(end) / 50
         pairs.append(row)
-    return {"shape":[256,1024], "ms_per_call":pairs,
+    return {"shape":list(BENCHMARK_SHAPE), "ms_per_call":pairs,
             "median_paired_torch_over_triton":statistics.median(r["torch"]/r["triton"] for r in pairs)}
 
 
@@ -102,11 +123,13 @@ def main():
     data = {"device":args.device,"interpreter":interpreter,"torch":str(torch.__version__),
             "triton":str(triton.__version__),"python":platform.python_version()}
     with tempfile.TemporaryDirectory() as temp:
-        data["cases"] = suite(args.device, configure_reference(temp))
+        reference = configure_reference(temp)
+        data["cases"] = suite(args.device, reference)
+        methods, data["benchmark_input_check"] = checked_benchmark_methods(args.device, reference)
     if args.device == "cuda":
         data["gpu"] = torch.cuda.get_device_name()
         data["cuda_runtime"] = torch.version.cuda
-        data["timing"] = paired_times()
+        data["timing"] = paired_times(methods)
     args.output.write_text(json.dumps(data, indent=2) + "\n")
     print(args.output.read_text())
 
