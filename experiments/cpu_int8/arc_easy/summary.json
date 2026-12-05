@@ -1,0 +1,18 @@
+{
+  "eligible": 2365,
+  "n": 64,
+  "fp32_hits": 33,
+  "int8_hits": 29,
+  "fp32_accuracy": 0.515625,
+  "int8_accuracy": 0.453125,
+  "accuracy_delta": -0.0625,
+  "prediction_agreement": 52,
+  "prediction_disagreement": 12,
+  "paired": {
+    "both_correct": 27,
+    "fp32_only": 6,
+    "int8_only": 2,
+    "both_wrong": 29
+  },
+  "exact_two_sided_mcnemar_p": 0.2890625
+}
